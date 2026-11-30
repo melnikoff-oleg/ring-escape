@@ -9,5 +9,8 @@
       "source": "./",
       "description": "Makes satisfying ring-escape simulation videos with one request."
     }
-  ]
+  ],
+  "metadata": {
+    "description": "Ring Escape: makes satisfying ring-escape simulation videos in Claude Code."
+  }
 }
