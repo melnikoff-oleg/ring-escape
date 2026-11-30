@@ -54,6 +54,28 @@ const CFG = {
   BG: [3, 4, 13],
 };
 
+// 20 colour themes for random shows: the gradient each one runs through
+window.THEMES = {
+  blue: 'reference', rainbow: 'rainbow',
+  silver: [[178, 188, 235], [238, 243, 255]],
+  gold: [[236, 128, 30], [255, 220, 110]],
+  sunset: [[255, 94, 98], [255, 153, 102], [255, 210, 120]],
+  ocean: [[0, 119, 200], [0, 190, 225], [150, 230, 245]],
+  aurora: [[0, 255, 170], [0, 200, 255], [140, 100, 255]],
+  neon: [[255, 0, 150], [0, 229, 255]],
+  fire: [[255, 60, 20], [255, 150, 0], [255, 230, 90]],
+  ice: [[120, 170, 255], [160, 220, 255], [232, 250, 255]],
+  emerald: [[0, 150, 110], [0, 205, 125], [130, 255, 185]],
+  candy: [[255, 120, 200], [255, 200, 120], [150, 220, 255]],
+  violet: [[140, 80, 255], [220, 120, 255], [255, 140, 220]],
+  lava: [[150, 20, 90], [255, 30, 60], [255, 120, 30]],
+  mint: [[90, 200, 255], [120, 255, 214], [205, 255, 240]],
+  rose: [[230, 80, 130], [255, 110, 150], [255, 195, 205]],
+  cyber: [[0, 255, 200], [255, 0, 220], [255, 240, 0]],
+  peach: [[255, 130, 150], [255, 170, 130], [255, 218, 175]],
+  forest: [[30, 150, 110], [80, 200, 90], [195, 232, 95]],
+  cosmic: [[90, 60, 255], [255, 70, 180], [60, 200, 255]],
+};
 // a random show (gen.js, ?seed=N) replaces the measured reference
 if (window.SHOW) {
   const SH = window.SHOW;
@@ -61,15 +83,18 @@ if (window.SHOW) {
   CFG.COL_ORBIT_A0 = SH.colourAngle; CFG.HUE0 = SH.hue0;
   CFG.BALL_SPEED = 13.2 * (SH.speed || 1);
   window.REF.gap = SH.gap; window.REF.timeline = SH.timeline; window.REF_SPARKS = null;
-  // colour themes: 66 ring colours each, plus background and centre disc. 'blue' keeps the reference's colours.
-  const T = {
-    silver: { bg: [1, 1, 3], disc: [9, 11, 20], sat: 1.0, col: (u) => { const w = 0.5 + 0.5 * Math.sin(u * 6.283); return [178 + 60 * w, 188 + 55 * w, 235 + 20 * w]; } },
-    gold: { bg: [4, 2, 0], disc: [22, 14, 4], sat: 1.1, col: (u) => { const w = 0.5 + 0.5 * Math.sin(u * 6.283); return [236 + 19 * w, 128 + 92 * w, 30 + 80 * w]; } },
-    rainbow: { bg: [8, 4, 16], disc: [34, 24, 70], sat: 1.0, col: (u) => { const h = u * 360, f = (n) => { const k = (n + h / 30) % 12; return 0.62 - 0.36 * Math.max(-1, Math.min(k - 3, 9 - k, 1)); }; return [f(0) * 255, f(8) * 255, f(4) * 255]; } },
-  }[SH.theme];
-  if (T) {
-    window.REF.palette = Array.from({ length: 66 }, (_, j) => T.col(j / 66).map(Math.round));
-    CFG.BG = T.bg; CFG.DISC = T.disc; CFG.SAT = T.sat; CFG.THEMED = true;
+  // Colour themes. Each is a gradient the rings run through, round and round. The background and the centre disc
+  // take a very dark shade of the first colour. 'blue' keeps the reference's own colours.
+  const stops = window.THEMES[SH.theme];
+  if (stops === 'rainbow' || Array.isArray(stops)) {
+    const at = (u) => {
+      if (stops === 'rainbow') { const h = u * 360, f = (n) => { const k = (n + h / 30) % 12; return 0.62 - 0.36 * Math.max(-1, Math.min(k - 3, 9 - k, 1)); }; return [f(0) * 255, f(8) * 255, f(4) * 255]; }
+      const x = u * stops.length, i = Math.floor(x) % stops.length, t = x - Math.floor(x), e = t * t * (3 - 2 * t);
+      return mix(stops[i], stops[(i + 1) % stops.length], e);
+    };
+    window.REF.palette = Array.from({ length: 66 }, (_, j) => at(j / 66).map(Math.round));
+    const c0 = stops === 'rainbow' ? [120, 80, 255] : stops[0];
+    CFG.BG = c0.map((v) => v * 0.014); CFG.DISC = c0.map((v) => 7 + v * 0.07); CFG.SAT = 1.05; CFG.THEMED = true;
   }
 }
 const SONG = window.SONG || window.REF;      // sound data for the ending: the new song's, or the reference's

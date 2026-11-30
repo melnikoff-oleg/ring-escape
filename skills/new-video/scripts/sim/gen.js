@@ -87,5 +87,5 @@
 
   window.SHOW = { seed, rounds, hits, falls, counts, blocks, bounces, escapes, gap, timeline, END, FRAMES,
                   colourAngle: rnd() * 360, hue0: rnd() * 360, speed,
-                  theme: ['silver', 'rainbow', 'gold', 'blue'].includes(qs.get('theme')) ? qs.get('theme') : ['silver', 'rainbow', 'gold'][seed % 3] };   // ?theme= picks the colours
+                  theme: qs.get('theme') || 'blue' };   // ?theme= picks the colours, see THEMES in sim.js
 })();

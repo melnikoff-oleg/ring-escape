@@ -1,7 +1,7 @@
 {
   "name": "ring-escape",
   "description": "Makes satisfying ring-escape simulation videos: a ball breaks out of 2,000 rings while a song goes from muffled to full.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "Oleg Melnikov"
   }

@@ -1,6 +1,6 @@
 # Ring Escape
 
-A Claude Code plugin that makes satisfying ring-escape videos. Say "make me a new video" and it picks a song, colours and a random picture, then renders a 60-second vertical video on your computer.
+A Claude Code plugin that makes satisfying ring-escape videos. Say "make me a new video" and it picks one of 36 songs, one of 20 colour looks and a random picture, then renders a 60-second vertical video on your computer.
 
 ## Install
 

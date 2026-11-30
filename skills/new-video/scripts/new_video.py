@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Makes one ring-escape video: random picture, random colours, random song from songs.json.
-usage: new_video.py [--song "part of a name"] [--theme silver|rainbow|gold|blue] [--seed N] [--start SECONDS] [--out DIR]
+usage: new_video.py [--song "part of a name"] [--theme NAME, one of 20] [--seed N] [--start SECONDS] [--out DIR]
 Everything it needs besides ffmpeg, node and python3 is set up on the first run in ~/.ring-escape."""
 import argparse, json, os, random, re, shutil, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -32,7 +32,9 @@ if a.song:
     songs = hit
 random.shuffle(songs)
 seed = a.seed or random.randint(1, 999999)
-theme = a.theme or random.choice(['silver', 'rainbow', 'gold', 'blue'])
+THEMES = ['blue', 'rainbow', 'silver', 'gold', 'sunset', 'ocean', 'aurora', 'neon', 'fire', 'ice', 'emerald', 'candy', 'violet', 'lava', 'mint', 'rose', 'cyber', 'peach', 'forest', 'cosmic']
+if a.theme and a.theme not in THEMES: sys.exit('No such colours. Choose from: ' + ', '.join(THEMES))
+theme = a.theme or random.choice(THEMES)
 env.update(SEED=str(seed), THEME=theme)
 
 # ---- the song: downloaded to this computer, kept for next time ----

@@ -18,7 +18,7 @@ When it is done, give the user the video path it printed and say which song and 
 ## If the user asks for something specific
 
 - A song: `--song "feel good"` (any part of the name; the list is in `scripts/songs.json`)
-- Colours: `--theme silver`, `rainbow`, `gold` or `blue`
+- Colours: `--theme NAME`. There are 20: blue, rainbow, silver, gold, sunset, ocean, aurora, neon, fire, ice, emerald, candy, violet, lava, mint, rose, cyber, peach, forest, cosmic. If the user names a colour that is not in the list, pick the closest one.
 - The same picture again: `--seed 12345` (the number is in the file name)
 - Where the song starts, in seconds: `--start 35` (default: the strongest part, found by loudness)
 - Where to save: `--out some/folder` (default: `ring-escape-videos` in the current folder)
