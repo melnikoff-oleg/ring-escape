@@ -1,0 +1,13 @@
+{
+  "name": "ring-escape",
+  "owner": {
+    "name": "Oleg Melnikov"
+  },
+  "plugins": [
+    {
+      "name": "ring-escape",
+      "source": "./",
+      "description": "Makes satisfying ring-escape simulation videos with one request."
+    }
+  ]
+}
